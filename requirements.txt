@@ -1,0 +1,6 @@
+# Raspberry Pi side. Install with: pip3 install -r requirements.txt
+#
+# pygame 2 or pygame-ce, both of which ship pygame._sdl2.controller and so
+# the SDL game controller mapping that controller_read.py prefers.
+pygame>=2.1
+pyserial>=3.5
