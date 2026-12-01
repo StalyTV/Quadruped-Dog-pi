@@ -68,7 +68,15 @@ means the stance configured on the Mega, which `kinematics.md` section 4 keeps
 at 70 to 85 percent of full reach to stay away from the singularity at full
 extension. The Mega clamps the offset to whatever range preserves that margin.
 
-Values outside the stated range are clamped by the receiver, never wrapped.
+Values outside the stated range are clamped by the sender, never wrapped, and
+clamped again by the receiver.
+
+**Round half away from zero.** The scaled value is rarely a whole number and
+the spec has to say which way the halves go, or two correct-looking
+implementations disagree. They did: C's `floor(x + 0.5)` sends 0.5 to 1 while
+Python's `round()` is banker's rounding and sends it to 0. One count, and only
+at exact halves, but it is still two implementations of one wire format
+producing different bytes.
 
 ### Why int8 at one percent resolution
 

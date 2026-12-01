@@ -50,8 +50,16 @@ def crc8(data: bytes) -> int:
 
 
 def clamp_i8(value: float) -> int:
-    """Round to the nearest int and clamp to the protocol's -100..100 range."""
-    return max(-100, min(100, int(round(value))))
+    """Round half away from zero, then clamp to the protocol's -100..100 range.
+
+    Not round(), which in Python is banker's rounding and sends 0.5 to 0 while
+    every other implementation of this protocol sends it to 1. The difference
+    is a single count and only at exact halves, but two implementations of one
+    wire format disagreeing is a defect whatever its size. docs/protocol.md
+    section 3 now says which way.
+    """
+    rounded = math.floor(value + 0.5) if value >= 0 else math.ceil(value - 0.5)
+    return max(-100, min(100, int(rounded)))
 
 
 @dataclass
